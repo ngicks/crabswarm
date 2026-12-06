@@ -1,0 +1,11 @@
+name: report-agent-state
+version: 0.1.0
+description: "Reports what this Claude Code session is doing, as `claude agents --json` shows it, by running a command with the state word."
+author: ngicks
+license: Unlicense
+repository: https://github.com/ngicks/crabswarm
+includes: auto
+dependencies:
+  apm: []
+  mcp: []
+scripts: {}

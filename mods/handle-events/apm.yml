@@ -1,0 +1,11 @@
+name: handle-events
+version: 0.1.0
+description: "Follows a command that prints events as JSON lines, shows status events on the status line, and injects flagged messages as a prompt between turns."
+author: ngicks
+license: Unlicense
+repository: https://github.com/ngicks/crabswarm
+includes: auto
+dependencies:
+  apm: []
+  mcp: []
+scripts: {}

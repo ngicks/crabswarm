@@ -69,25 +69,25 @@ Install it globally with apm:
 apm install -g ngicks/crabswarm/mods/report-agent-state
 ```
 
-apm copies this folder to `~/.claude/skills/report-agent-state/`.
+apm copies `.apm/skills/report-agent-state/` to `~/.claude/skills/report-agent-state/`.
 Claude Code adopts it as the plugin `report-agent-state@skills-dir` in the next session.
 Run `/reload-plugins` to load it into a running session.
 
 For a one-off session from a checkout:
 
 ```bash
-claude --plugin-dir ./mods/report-agent-state
+claude --plugin-dir ./mods/report-agent-state/.apm/skills/report-agent-state
 ```
 
 ## Develop
 
 ```bash
-claude plugin validate mods/report-agent-state
-claude plugin test mods/report-agent-state
+claude plugin validate mods/report-agent-state/.apm/skills/report-agent-state
+claude plugin test mods/report-agent-state/.apm/skills/report-agent-state
 ```
 
-Claude Code writes the API types to `.claude-plugin/types/` whenever it loads the mod from this folder.
-After that, `tsc -p mods/report-agent-state` type-checks it.
+Claude Code writes the API types to `.claude-plugin/types/` whenever it loads the mod from `.apm/skills/report-agent-state/`.
+After that, `tsc -p mods/report-agent-state/.apm/skills/report-agent-state` type-checks it.
 
 ## Layout notes
 
@@ -96,4 +96,7 @@ After that, `tsc -p mods/report-agent-state` type-checks it.
 - `hooks/hooks.json` carries a `description` key.
   - apm merges any `hooks/*.json` whose values are all lists into `settings.json` as settings hooks.
   - A string value stops that merge, so `modules` stays out of the user's settings.
-- `.claude-plugin/plugin.json` makes apm treat this folder as a Claude plugin and deploy it whole into `~/.claude/skills/`.
+- The mod lives under `.apm/skills/report-agent-state/`, and `apm.yml` at this folder's root makes it an apm package (`package_type: apm_package`).
+  - apm deploys a skill directory whole into `~/.claude/skills/`, which is where Claude Code adopts skill plugins.
+  - `.claude-plugin/plugin.json` sits inside the skill directory, so apm copies it as a plain file and does not read it.
+  - A manifest at this folder's root would make apm install the mod as a native Claude plugin. apm 0.39.0 vets that manifest and parks a plugin with a field it does not know.
